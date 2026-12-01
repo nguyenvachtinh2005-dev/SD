@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BookStore</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header>
+        <a href="/books" class="brand">BookStore</a>
+
+        <nav>
+            <a href="/books">Danh mục</a>
+            <a href="/cart">Giỏ hàng</a>
+            <a href="/admin/books/new">Quản trị</a>
+            <a href="/login">Đăng nhập</a>
+            <a href="/register">Đăng ký</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Đăng xuất</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <p class="error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+        <h1>Danh mục sách</h1>
+
+        <p>Khám phá những cuốn sách dành cho bạn.</p>
+
+        <div class="grid">
+
+            <article th:each="book : ${books}">
+
+                <div class="cover"
+                     th:text="${book.title}">
+                </div>
+
+                <h2 th:text="${book.title}"></h2>
+
+                <p th:text="${book.author}"></p>
+
+                <strong th:text="${#numbers.formatInteger(book.price, 1, 'POINT')} + ' đ'">
+                </strong>
+
+                <p>
+                    <a class="btn"
+                       th:href="@{/books/{id}(id=${book.id})}">
+                        Xem chi tiết
+                    </a>
+                </p>
+
+            </article>
+
+        </div>
+
+    </main>
+
+    <footer>
+        BookStore MVP · Thiết kế phần mềm
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f6fa;
+    color: #1e293b;
+    font: 16px Arial, sans-serif;
+}
+
+
+header {
+    background: #19334a;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 65vh;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+}
+
+
+article,
+.panel {
+    background: white;
+    border: 1px solid #dce1e8;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.panel {
+    max-width: 480px;
+    margin: auto;
+}
+
+
+.cover {
+    background: #e0e9ed;
+    color: #19334a;
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 160px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+
+label {
+    display: block;
+    margin: 14px 0;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b9c5d1;
+    border-radius: 5px;
+    margin-top: 6px;
+}
+
+input[type="number"] {
+    max-width: 130px;
+}
+
+
+button,
+.btn {
+    display: inline-block;
+    background: #236b62;
+    color: white;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+td,
+th {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+
+.error {
+    color: #a52222;
+}
+
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+}

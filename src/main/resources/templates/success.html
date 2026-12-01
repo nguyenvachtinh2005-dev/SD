@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>BookStore</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header>
+        <a href="/books" class="brand">BookStore</a>
+
+        <nav>
+            <a href="/books">Danh mục</a>
+            <a href="/cart">Giỏ hàng</a>
+            <a href="/admin/books/new">Quản trị</a>
+            <a href="/login">Đăng nhập</a>
+            <a href="/register">Đăng ký</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Đăng xuất</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <p class="error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+        <article>
+
+            <h1>Đặt hàng thành công!</h1>
+
+            <p th:text="'Mã đơn: #' + ${order.id}">
+            </p>
+
+            <h2 th:text="'Tổng tiền: ' + ${#numbers.formatInteger(order.total, 1, 'POINT')} + ' đ'">
+            </h2>
+
+            <p>
+                Đơn hàng đã được ghi nhận, chưa thanh toán trực tuyến.
+            </p>
+
+            <a class="btn" href="/books">
+                Tiếp tục mua sách
+            </a>
+
+        </article>
+
+    </main>
+
+    <footer>
+        BookStore MVP · Thiết kế phần mềm
+    </footer>
+
+</body>
+
+</html>

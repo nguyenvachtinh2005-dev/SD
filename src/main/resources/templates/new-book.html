@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>BookStore</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <header>
+        <a href="/books" class="brand">BookStore</a>
+
+        <nav>
+            <a href="/books">Danh mục</a>
+            <a href="/cart">Giỏ hàng</a>
+            <a href="/admin/books/new">Quản trị</a>
+            <a href="/login">Đăng nhập</a>
+            <a href="/register">Đăng ký</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Đăng xuất</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <p class="error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+        <section class="panel">
+
+            <h1>Thêm sách mới</h1>
+
+            <form th:action="@{/admin/books/new}" method="post">
+
+                <label>
+                    Tên sách
+
+                    <input type="text"
+                           name="title"
+                           required
+                           maxlength="255">
+                </label>
+
+                <label>
+                    Tác giả
+
+                    <input type="text"
+                           name="author"
+                           required
+                           maxlength="255">
+                </label>
+
+                <label>
+                    Giá (VNĐ)
+
+                    <input type="number"
+                           name="price"
+                           min="0"
+                           max="1000000000"
+                           required>
+                </label>
+
+                <label>
+                    Mô tả
+
+                    <textarea name="description"
+                              maxlength="2000"></textarea>
+                </label>
+
+                <button type="submit">
+                    Lưu sách
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        BookStore MVP · Thiết kế phần mềm
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Giỏ hàng - BookStore</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header>
+        <a href="/books" class="brand">BookStore</a>
+
+        <nav>
+            <a href="/books">Danh mục</a>
+            <a href="/cart">Giỏ hàng</a>
+            <a href="/admin/books/new">Quản trị</a>
+            <a href="/login">Đăng nhập</a>
+            <a href="/register">Đăng ký</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Đăng xuất</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Giỏ hàng</h1>
+
+        <p class="error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+        <p th:if="${message}"
+           th:text="${message}"
+           style="color: green;">
+        </p>
+
+        <p th:if="${cart.empty}">
+            Giỏ hàng đang trống.
+        </p>
+
+        <table th:unless="${cart.empty}">
+
+            <thead>
+                <tr>
+                    <th>Tên sách</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="item : ${cart.items}">
+
+                    <td th:text="${item.book.title}"></td>
+
+                    <td th:text="${#numbers.formatInteger(item.book.price, 1, 'POINT')} + ' đ'">
+                    </td>
+
+                    <td>
+                        <form th:action="@{/cart/update}" method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   th:value="${item.book.id}">
+
+                            <input type="number"
+                                   name="quantity"
+                                   min="1"
+                                   max="999"
+                                   th:value="${item.quantity}"
+                                   required>
+
+                            <button type="submit">
+                                Cập nhật
+                            </button>
+
+                        </form>
+                    </td>
+
+                    <td th:text="${#numbers.formatInteger(item.subtotal, 1, 'POINT')} + ' đ'">
+                    </td>
+
+                    <td>
+                        <form th:action="@{/cart/remove}" method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   th:value="${item.book.id}">
+
+                            <button type="submit">
+                                Xóa
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <h2 th:text="'Tổng tiền: ' + ${#numbers.formatInteger(cart.total, 1, 'POINT')} + ' đ'">
+        </h2>
+
+        <form th:action="@{/orders}" method="post">
+
+            <button type="submit"
+                    th:disabled="${cart.empty}">
+                Xác nhận đặt hàng
+            </button>
+
+        </form>
+
+        <p>
+            <a href="/books" class="btn">
+                Tiếp tục mua sách
+            </a>
+        </p>
+
+    </main>
+
+    <footer>
+        BookStore MVP · Thiết kế phần mềm
+    </footer>
+
+</body>
+
+</html>
